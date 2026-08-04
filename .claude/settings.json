@@ -1,0 +1,44 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(uv run pytest:*)",
+      "Bash(uv run ruff:*)",
+      "Bash(uv run ty:*)",
+      "Bash(python3 .claude/scripts/check_test_imports.py)",
+      "Bash(bash .claude/scripts/check_doc_budget.sh)",
+      "Bash(bash .claude/scripts/verify.sh)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/scripts/check_doc_budget.sh"
+          },
+          {
+            "type": "command",
+            "command": "python3 .claude/scripts/check_test_imports.py"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash .claude/scripts/verify.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
