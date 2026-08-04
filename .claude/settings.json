@@ -1,6 +1,16 @@
 {
   "permissions": {
     "allow": [
+      "Write(features/**)",
+      "Edit(features/**)",
+      "Write(src/**)",
+      "Edit(src/**)",
+      "Write(tests/**)",
+      "Edit(tests/**)",
+      "Write(docs/**)",
+      "Edit(docs/**)",
+      "Write(roadmap.md)",
+      "Edit(roadmap.md)",
       "Bash(uv run pytest:*)",
       "Bash(uv run ruff:*)",
       "Bash(uv run ty:*)",

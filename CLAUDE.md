@@ -50,5 +50,12 @@ constitution, own module doc, neighbor *interface* docs only), **boundaries**
   the truth; a missing marker means the step is still pending.
 - Single writer per artifact: spec → spec-agent, spike/ → spike-agent,
   code+tests → implementer, review-*.md → reviewer, roadmap/state → you.
+  (Deliberate divergence from the research harness's "workers never write;
+  lead persists" rule: research findings are small prose a lead can persist;
+  code and specs are file-shaped. The invariant that transfers is *one owner
+  per artifact*, not subagent write-abstinence — agents write their own
+  artifacts, return only the ≤300-token status inline, and permissions are
+  session-wide, so ownership is enforced by prompts + reviewer + hooks, not
+  by the permission system.)
 - Budget: if an implementer task can't fit spec + constitution + module docs
   in ~15k tokens, that's a decomposition signal — split the feature per module.
