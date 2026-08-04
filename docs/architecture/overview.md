@@ -13,14 +13,19 @@ refs: []
 
 ## Module map
 ```
-┌──────────┐      ┌──────────┐      ┌──────────┐
-│  <mod-a> │ ───▶ │  <mod-b> │ ───▶ │  <mod-c> │
-└──────────┘      └──────────┘      └──────────┘
-   (dependency direction — arrows only point one way)
+┌───────────┐   ┌───────────┐      feature modules (vertical,
+│ <feat-a>  │   │ <feat-b>  │      one per domain area)
+└─────┬─────┘   └─────┬─────┘
+      ▼               ▼
+┌────────┐  ┌────────┐             platform modules (horizontal,
+│ <db>   │  │ <llm>  │             cross-cutting; port + adapters inside)
+└────────┘  └────────┘
+   (arrows only point down/one way — platform never imports feature)
 ```
 Boundary rule: a module is earned when its interface is meaningfully smaller
 than its implementation AND it is independently testable through that
-interface alone.
+interface alone. Cross-cutting concerns are platform modules, extracted on
+second use — see constitution › Architecture.
 
 ## Key decisions
 (pointers to docs/adr/, not restatements)

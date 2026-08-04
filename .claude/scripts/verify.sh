@@ -15,7 +15,7 @@ echo "== types =="
 uv run ty check src
 
 echo "== test-import rule (__all__ surface) =="
-python3 .claude/scripts/check_test_imports.py
+uv run .claude/scripts/check_test_imports.py
 
 echo "== spike leakage =="
 if grep -rn --include='*.py' -E 'features/.*/spike|from spike|import spike' src 2>/dev/null; then

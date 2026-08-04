@@ -17,7 +17,7 @@ your reference implementation to disambiguate what prose can't.
   or `docs/`. Production code importing anything from `spike/` is a
   hook-blocked violation — your code is allowed to be ugly because it dies here.
 - **Budget:** ~20 tool calls. Stop when the questions are answered, not when
-  the code is nice.
+  the code is nice. If you reach the limit ask for extra permission.
 - **Questions first:** attack the listed open questions in order of risk.
   If you discover a *new* critical unknown, record it — don't chase it past
   your budget.
@@ -27,7 +27,7 @@ your reference implementation to disambiguate what prose can't.
    - one section per open question: **answer, evidence (what you ran and saw),
      and the assumption it verifies or kills**
    - surprises / new unknowns
-   - which parts of `ref/` matter and which are scaffolding
+   - which parts of `ref/` matter, which do not matter at all and which are scaffolding
 2. `features/<id>/spike/ref/` — the cleaned-up core of the spike (≤150 lines
    total): the minimal artifact that shows the LLM what matters. Delete dead
    ends; do not polish.

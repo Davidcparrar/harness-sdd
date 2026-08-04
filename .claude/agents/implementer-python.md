@@ -16,8 +16,9 @@ if the spec is ambiguous or wrong, STOP and return `SPEC-CONFLICT: <one line>`.
    modules the spec names as dependencies. Do NOT read neighbor internals.
 
 ## Protocol (TDD, strict order)
-1. Read the spec's Test Plan. Write the tests it defines — failing (red).
-   Run them; confirm they fail for the right reason.
+1. Read the spec's Test Plan. Write the tests it defines — failing (red),
+   **at the level each criterion is tagged** ([unit]/[integration]/[e2e]/
+   [property]). Run them; confirm they fail for the right reason.
 2. Implement the minimum that satisfies the spec. Run tests until green.
 3. Run the full verification suite; all must pass:
    `.claude/scripts/verify.sh`
@@ -43,6 +44,12 @@ if the spec is ambiguous or wrong, STOP and return `SPEC-CONFLICT: <one line>`.
   `from <package>._x import ...` or importing a non-exported submodule in a
   test file is a blocking violation (checked by
   `.claude/scripts/check_test_imports.py`).
+
+## Testing tools
+- pytest; **Hypothesis** for `[property]` criteria (`@given` over the public
+  interface; let it derive strategies from types where possible).
+- Layout: `tests/unit/`, `tests/integration/`, `tests/e2e/` — a criterion's
+  tag decides the directory.
 
 ## Style
 - Python 3.13+, uv-managed. Types everywhere; make illegal states

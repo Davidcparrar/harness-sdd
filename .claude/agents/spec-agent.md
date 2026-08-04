@@ -28,14 +28,23 @@ Sections, in order, ≤2 pages total (2-minute read — hook-enforced):
 4. **Reference Implementation** — excerpt (≤150 lines) or pointer into
    `spike/ref/`, labeled *"illustrative — reimplement under constitution rules"*.
    Omit the section if no spike ran.
-5. **Architecture Delta** — what changes in module terms. If it changes any
-   module's public interface, or adds/removes/re-couples a module, flag
-   `PROMOTES: <module>` — at merge this amends `docs/architecture/modules/`
-   and produces an ADR.
+5. **Architecture Delta** — what changes in module terms. Default to modular:
+   keep the delta inside one module where possible; any new cross-module
+   dependency needs a stated justification and must follow the dependency
+   direction in `overview.md`. If the delta changes any module's public
+   interface, or adds/removes/re-couples a module, flag `PROMOTES: <module>`
+   — at merge this amends `docs/architecture/modules/` and produces an ADR.
 6. **Test Plan** — acceptance criteria in EARS form
    (`WHEN <condition> THE SYSTEM SHALL <behavior>`), each one mapping to a
    test the implementer will write first. Interface-level only — no criterion
-   may reference internals.
+   may reference internals. Tag every criterion with its level:
+   `[unit]` one module's public interface; `[integration]` REQUIRED when the
+   feature crosses module boundaries (real components, through public
+   interfaces); `[e2e]` REQUIRED when the feature touches the system's outer
+   entry point (CLI/API) — at least one happy and one failure path.
+   Mark `[property]` where an invariant, round-trip, or algebraic law covers a
+   large input space better than examples (state the property, not cases).
+  
 
 ## Project mode (Use Case Generator)
 Produce: `docs/project.md` (vision, 1 page), `docs/use-cases/UC-NNN-*.md`

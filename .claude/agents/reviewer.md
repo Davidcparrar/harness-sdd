@@ -20,6 +20,7 @@ touched module 1-pagers, spike `findings.md` if present. Check:
 2. Test Plan: every acceptance criterion is EARS-shaped, interface-level, and
    objectively verifiable. Reject criteria that reference internals.
 3. Architecture Delta: consistent with dependency direction in `overview.md`;
+   no unjustified cross-module coupling (constitution's Architecture rules);
    `PROMOTES:` flag present iff a public interface or module boundary changes.
 4. Non-goals actually exclude the scope creep this feature invites.
 5. Budget: spec ≤2 pages; reject bloat as a defect, not a style nit.
@@ -34,7 +35,10 @@ Protocol:
    code is right but the spec is stale ⇒ REJECT with class `spec-amendment`.
 3. Test-level rules: tests import only public surfaces
    (`check_test_imports.py` must pass), no mocks of executable code,
-   no tests of internals.
+   no tests of internals. Every criterion's test exists **at its tagged
+   level** ([unit]/[integration]/[e2e]/[property]) in the matching
+   `tests/<level>/` directory — a unit test standing in for a required
+   integration or e2e criterion is a REJECT.
 4. Spike leakage: no imports/paths referencing `features/*/spike/`; flag
    suspicious wholesale similarity to `spike/ref/` that ignores constitution
    rules.

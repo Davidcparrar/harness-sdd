@@ -4,7 +4,7 @@
       "Bash(uv run pytest:*)",
       "Bash(uv run ruff:*)",
       "Bash(uv run ty:*)",
-      "Bash(python3 .claude/scripts/check_test_imports.py)",
+      "Bash(uv run .claude/scripts/check_test_imports.py)",
       "Bash(bash .claude/scripts/check_doc_budget.sh)",
       "Bash(bash .claude/scripts/verify.sh)",
       "Bash(git status:*)",
@@ -25,7 +25,7 @@
           },
           {
             "type": "command",
-            "command": "python3 .claude/scripts/check_test_imports.py"
+            "command": "uv run .claude/scripts/check_test_imports.py"
           }
         ]
       }

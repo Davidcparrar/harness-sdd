@@ -26,6 +26,10 @@ refs: [UC-NNN]
 module boundary changes — triggers module-doc amendment + ADR at merge)
 
 ## Test Plan
-<!-- EARS form, interface-level only; each criterion = one test, written first. -->
-- WHEN <condition> THE SYSTEM SHALL <behavior>
-- WHEN <condition> THE SYSTEM SHALL <behavior>
+<!-- EARS form, interface-level only; each criterion = one test, written first,
+     at its tagged level. [integration] required when crossing module
+     boundaries; [e2e] required when touching the outer entry point. -->
+- [unit] WHEN <condition> THE SYSTEM SHALL <behavior>
+- [integration] WHEN <condition> THE SYSTEM SHALL <behavior>
+- [e2e] WHEN <invalid input at entry point> THE SYSTEM SHALL <failure behavior>
+- [property] FOR ALL <input> THE SYSTEM SHALL <invariant / round-trip law>
