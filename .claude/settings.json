@@ -1,4 +1,7 @@
 {
+  "env": {
+    "HARNESS_MAX_PARALLEL": "2"
+  },
   "permissions": {
     "allow": [
       "Write(features/**)",
@@ -9,19 +12,25 @@
       "Edit(tests/**)",
       "Write(docs/**)",
       "Edit(docs/**)",
-      "Write(roadmap.md)",
-      "Edit(roadmap.md)",
       "Bash(uv run pytest:*)",
       "Bash(uv run ruff:*)",
       "Bash(uv run ty:*)",
       "Bash(uv run .claude/scripts/check_test_imports.py)",
-      "Bash(bash .claude/scripts/check_doc_budget.sh)",
+      "Bash(bash .claude/scripts/check_doc_budget.sh:*)",
       "Bash(bash .claude/scripts/verify.sh)",
+      "Bash(bash .claude/scripts/verify-web.sh)",
+      "Bash(bash .claude/scripts/worktree.sh:*)",
+      "Bash(python3 .claude/scripts/harness_db.py:*)",
       "Bash(git status:*)",
       "Bash(git diff:*)",
       "Bash(git log:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git worktree list:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh pr view:*)",
+      "Bash(gh pr create:*)"
     ]
   },
   "hooks": {
@@ -31,7 +40,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash .claude/scripts/check_doc_budget.sh"
+            "command": "bash .claude/scripts/check_doc_budget.sh --hook"
           },
           {
             "type": "command",

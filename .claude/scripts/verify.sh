@@ -26,4 +26,9 @@ fi
 echo "== doc budgets =="
 bash .claude/scripts/check_doc_budget.sh
 
+# Second-stack verifies chain here so the gate stays "one command, all green"
+if [[ -x .claude/scripts/verify-web.sh ]]; then
+  bash .claude/scripts/verify-web.sh
+fi
+
 echo "verify: ALL GREEN"

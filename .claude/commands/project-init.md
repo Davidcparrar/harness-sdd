@@ -19,7 +19,12 @@ the human is in the room; the two hard gates live in the feature pipeline.
    conventions, test strategy, public-interface rule, allowed libraries,
    budgets. Run `.claude/scripts/check_doc_budget.sh` before accepting.
 5. **Roadmap seed**: one UC ⇒ 1–3 features, each sized to one pipeline pass.
-   Write the rows to `roadmap.md`, status `proposed`.
+   `harness_db.py init`, then per feature:
+   `harness_db.py add <id> "<title>" --uc UC-NNN --modules <m1,m2>` and record
+   every ordering constraint as an edge: `harness_db.py dep <id> <blocker>`
+   (interface consumers depend on interface producers; platform modules
+   before their first consumer). `harness_db.py graph` to sanity-check with
+   the human.
 
-Done when all five artifacts exist, pass the budget check, and the human has
-confirmed the roadmap ordering.
+Done when all artifacts exist, pass the budget check, and the human has
+confirmed `harness_db.py roadmap` + `graph`.
