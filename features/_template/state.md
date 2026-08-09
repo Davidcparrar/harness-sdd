@@ -5,13 +5,14 @@
 
 **Feature:** NNN <slug>
 **Tier:** trivial | standard | uncertain
-**Phase:** research | spike | spec | spec-review | gate-1 | implement | code-review | gate-2 | merged | parked
+**Phase:** research | spike | spec | spec-review | gate-1 | implement | code-review | pr-open | merged | parked
+**Worktree:** .claude/worktrees/NNN (or —)
 
 ## Gates
 | Gate | Outcome | When | Notes |
 |------|---------|------|-------|
-| 1    | —       | —    |       |
-| 2    | —       | —    |       |
+| 1 (spec approval)  | — | — | explicit human approval, recorded here |
+| 2 (PR merge)       | — | — | PR: <url> — merge IS the approval |
 
 ## Rejection log
 <!-- objection class → route taken, one line each -->
